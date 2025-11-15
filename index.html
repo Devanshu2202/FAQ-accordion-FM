@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ Accordion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background: hsl(275, 100%, 97%);
+        font-family: "Work Sans", sans-serif;
+      }
+      .faq-container {
+        max-width: 600px;
+      }
+    </style>
+  </head>
+
+  <body class="flex items-center justify-center min-h-screen p-4">
+    <div class="faq-container bg-white shadow-xl rounded-2xl p-8 space-y-6">
+      <h1 class="text-3xl font-bold text-center text-[hsl(292,42%,14%)] mb-4">
+        FAQs
+      </h1>
+
+      <!-- Question 1 -->
+      <div class="border-b border-gray-200 pb-4">
+        <button
+          class="flex justify-between w-full items-center text-left question-btn"
+        >
+          <span class="font-semibold text-gray-800"
+            >What is Frontend Mentor, and how will it help me?</span
+          >
+          <img
+            src="./assets/images/icon-plus.svg"
+            alt="expand"
+            class="icon w-5 h-5"
+          />
+        </button>
+        <p class="answer text-gray-500 mt-3 hidden">
+          Frontend Mentor offers realistic coding challenges to help developers
+          improve their frontend skills with HTML, CSS, and JavaScript. It's
+          suitable for all levels and ideal for portfolio building.
+        </p>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="border-b border-gray-200 pb-4">
+        <button
+          class="flex justify-between w-full items-center text-left question-btn"
+        >
+          <span class="font-semibold text-gray-800"
+            >Is Frontend Mentor free?</span
+          >
+          <img
+            src="./assets/images/icon-plus.svg"
+            alt="expand"
+            class="icon w-5 h-5"
+          />
+        </button>
+        <p class="answer text-gray-500 mt-3 hidden">
+          Yes, Frontend Mentor offers both free and premium coding challenges,
+          with the free option providing access to many beginner-friendly
+          projects.
+        </p>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="border-b border-gray-200 pb-4">
+        <button
+          class="flex justify-between w-full items-center text-left question-btn"
+        >
+          <span class="font-semibold text-gray-800"
+            >Can I use Frontend Mentor projects in my portfolio?</span
+          >
+          <img
+            src="./assets/images/icon-plus.svg"
+            alt="expand"
+            class="icon w-5 h-5"
+          />
+        </button>
+        <p class="answer text-gray-500 mt-3 hidden">
+          Yes! You can include your completed Frontend Mentor projects in your
+          portfolio. They’re a great way to showcase your frontend skills to
+          employers.
+        </p>
+      </div>
+
+      <!-- Question 4 -->
+      <div>
+        <button
+          class="flex justify-between w-full items-center text-left question-btn"
+        >
+          <span class="font-semibold text-gray-800"
+            >How can I get help if I'm stuck on a challenge?</span
+          >
+          <img
+            src="./assets/images/icon-plus.svg"
+            alt="expand"
+            class="icon w-5 h-5"
+          />
+        </button>
+        <p class="answer text-gray-500 mt-3 hidden">
+          The best place to get help is inside the Frontend Mentor Discord
+          community. There’s a help channel where you can ask questions and get
+          advice from other developers.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const buttons = document.querySelectorAll(".question-btn");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const answer = btn.nextElementSibling;
+          const icon = btn.querySelector(".icon");
+
+          // Close other open questions
+          document.querySelectorAll(".answer").forEach((a) => {
+            if (a !== answer) a.classList.add("hidden");
+          });
+          document.querySelectorAll(".icon").forEach((i) => {
+            if (i !== icon) i.src = "./assets/images/icon-plus.svg";
+          });
+
+          // Toggle current one
+          answer.classList.toggle("hidden");
+          icon.src = answer.classList.contains("hidden")
+            ? "./assets/images/icon-plus.svg"
+            : "./assets/images/icon-minus.svg";
+        });
+      });
+    </script>
+  </body>
+</html>
